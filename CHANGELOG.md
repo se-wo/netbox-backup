@@ -24,7 +24,7 @@
 ### Documentation
 
 * PostgreSQL DR: which WAL-archiving tool fits which platform (none on PaaS), pgBackRest's 2026 maintenance status
-  and encryption notice, and CloudNativePG with the Barman Cloud plugin
+  and encryption notice
 
 ### Gaps from M1 closed
 

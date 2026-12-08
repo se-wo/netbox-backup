@@ -12,7 +12,7 @@ options for self-hosted servers and Kubernetes operators only. The plugin monito
 |---|---|---|---|
 | Logical sets (this plugin) | the schedule interval | any PostgreSQL at or above the source major, any host or cloud | plugin |
 | WAL archiving: pgBackRest, WAL-G, Barman (self-hosted) | seconds (last archived WAL) | the same major, by time, LSN or immediate | the database host; the plugin monitors pgBackRest |
-| CloudNativePG: Barman Cloud plugin or volume snapshots | seconds (last archived WAL) | a new cluster of the same major, by time, LSN or immediate | the operator |
+| Kubernetes operator (CloudNativePG, Crunchy PGO) | seconds (last archived WAL) | a new cluster of the same major, by time, LSN or immediate | the operator |
 | Provider PITR (Azure Flexible Server, RDS, Cloud SQL) | provider-defined, typically minutes | the same provider | the provider; NetBox is extracted from a clone |
 
 Media RPO is always the set schedule: no database backup, provider PITR included, captures uploaded files.
@@ -22,8 +22,8 @@ Media RPO is always the set schedule: no database backup, provider PITR included
 | Platform | Point-in-time recovery from | Notes |
 |---|---|---|
 | PaaS (Azure Flexible Server, RDS, Cloud SQL) | the provider | No `archive_command` and no physical replication to outside hosts, so none of the tools below can run. Extract NetBox from a clone (next section) |
-| Self-hosted server (VM, bare metal, Docker) | pgBackRest, WAL-G or Barman | pgBackRest is the only one the plugin monitors. Barman can also run on a separate backup host over streaming replication (`backup_method = postgres`, `streaming_archiver`), without touching `archive_command` |
-| CloudNativePG (Helm / Kubernetes) | the operator's Barman Cloud plugin or volume snapshots | See [CloudNativePG](#cloudnativepg). Not monitored by the plugin |
+| Self-hosted server (VM, bare metal, Docker) | pgBackRest, WAL-G or Barman | pgBackRest is the only one the plugin monitors |
+| CloudNativePG (Helm / Kubernetes) | the operator | Configured on the cluster, see the CloudNativePG documentation. Not monitored by the plugin |
 | Crunchy PGO (the operator behind NetBox Enterprise) | pgBackRest, built in | Not monitored by the plugin |
 
 ### pgBackRest maintenance status
@@ -33,25 +33,6 @@ with new sponsors: 2.60.0 was released on 2026-10-18 and 2.60.1 on 2026-11-16. S
 the repository is encrypted (`repo1-cipher-type`), read the project's notice "Weak Encryption Subkeys and Salts"
 (2026-10-04) on pgbackrest.org and follow its steps. The repository was read-only for months, so check that
 the version your distribution packages is maintained before relying on it.
-
-### CloudNativePG
-
-CloudNativePG archives WAL and takes base backups itself; nothing runs on the NetBox side. Configure it on the
-`Cluster`, not with this plugin:
-
-* **Object storage (S3, Azure Blob, GCS):** use the [Barman Cloud plugin](https://cloudnative-pg.io/plugin-barman-cloud/)
-  (`barman-cloud.cloudnative-pg.io`, CloudNativePG 1.26+) with an `ObjectStore` resource, referenced from
-  `spec.plugins` with `isWALArchiver: true`. The built-in `spec.backup.barmanObjectStore` is deprecated since
-  1.26. Its removal was announced for 1.28, then moved; the current migration guide names 1.32. New clusters should
-  start with the plugin, and existing ones should follow the plugin's migration guide (it rolls the cluster).
-* **Volume snapshots:** the operator can also take base backups as Kubernetes volume snapshots. Point-in-time
-  recovery still needs a WAL archive.
-* An experimental pgBackRest plugin from Dalibo exists; Barman Cloud is the one the CloudNativePG project
-  maintains.
-
-The plugin does not monitor CloudNativePG. Watch the cluster's `ContinuousArchiving` condition and its backups with
-the operator's own tooling (`kubectl cnpg status <cluster>`, its Prometheus metrics). Media RPO stays the set
-schedule here too.
 
 ## Shared PaaS: a point in time without touching the shared server
 
