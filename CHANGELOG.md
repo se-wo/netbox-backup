@@ -21,6 +21,11 @@
 * Scheduled drills: `headroom` (`storage_bytes`, `max_used_percent`) lets `verify --drill` and slot plans measure
   the server instead of needing `--headroom-confirmed`
 
+### Documentation
+
+* PostgreSQL DR: which WAL-archiving tool fits which platform (none on PaaS), pgBackRest's 2026 maintenance status
+  and encryption notice, and CloudNativePG with the Barman Cloud plugin
+
 ### Gaps from M1 closed
 
 * The ownership check (schemas and extensions not owned by the NetBox role) also runs in `target probe` and daily
