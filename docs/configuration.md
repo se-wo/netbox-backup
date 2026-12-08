@@ -33,7 +33,7 @@ checks. Only the reference string is stored in the database.
 | `allow_download` | `False` | Enables `POST /api/plugins/backup/sets/{id}/download/` (superusers only, ciphertext only) |
 | `verify_dump` | `True` | Feed the dump to `pg_restore` while it streams and compare its rows with the snapshot's counts |
 | `pg_dump`, `pg_restore`, `psql` | on `PATH` | Client binaries; at least the server's major version |
-| `pgbackrest` | `None` | Monitor an external pgBackRest stanza: `{'stanza': 'netbox', 'max_age': '2d'}` ([PostgreSQL DR](postgresql-dr.md)) |
+| `pgbackrest` | `None` | Monitor an external pgBackRest stanza on a self-hosted server: `{'stanza': 'netbox', 'max_age': '2d'}` ([PostgreSQL DR](postgresql-dr.md)) |
 | `headroom` | `{}` | Server headroom for slot loads and drills, measured instead of `--headroom-confirmed`: `{'storage_bytes': <the server's provisioned storage>, 'max_used_percent': 80, 'ignore_databases': [...]}`. The load passes if the server's databases plus twice the live database stay below that share. A database without `CONNECT` for the NetBox role can't be measured and blocks the check unless listed in `ignore_databases` |
 | `qa` | `{}` | On a QA restore instance: `{'report_target': '<target>'}`, the target (with a credential that may write only `<instance>/reports/`) that signed QA reports go to; default: the target the set was read from |
 | `extra_configuration_files` | `[]` | Further files for the config component (e.g. LDAP CA bundles) |
