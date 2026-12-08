@@ -21,6 +21,11 @@
 * Scheduled drills: `headroom` (`storage_bytes`, `max_used_percent`) lets `verify --drill` and slot plans measure
   the server instead of needing `--headroom-confirmed`
 
+### CI
+
+* Test matrix on NetBox 4.6.10 and 4.7.6 against PostgreSQL 15 and 19 (client tools 19), upgrade restore from
+  4.6.10 to 4.7.6, fake-gcs-server 1.56.1
+
 ### Documentation
 
 * PostgreSQL DR: which WAL-archiving tool fits which platform (none on PaaS), pgBackRest's 2026 maintenance status

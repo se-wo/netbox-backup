@@ -14,7 +14,7 @@ concurrency:
 
 env:
   # pg_dump refuses to dump a newer server, so the client tracks the newest PostgreSQL in the matrix
-  PG_CLIENT: '18'
+  PG_CLIENT: '19'
 
 jobs:
   lint:
@@ -37,11 +37,11 @@ jobs:
           - netbox: 'v4.6.10'
             postgres: '15'
           - netbox: 'v4.6.10'
-            postgres: '18'
-          - netbox: 'v4.7.3'
+            postgres: '19'
+          - netbox: 'v4.7.6'
             postgres: '15'
-          - netbox: 'v4.7.3'
-            postgres: '18'
+          - netbox: 'v4.7.6'
+            postgres: '19'
     services:
       postgres:
         image: postgres:${{ matrix.postgres }}
@@ -90,7 +90,7 @@ jobs:
         run: |
           docker run -d -p 10000:10000 mcr.microsoft.com/azure-storage/azurite \
             azurite-blob --blobHost 0.0.0.0 --skipApiVersionCheck
-          docker run -d -p 4443:4443 fsouza/fake-gcs-server:1.52.2 -scheme http -port 4443 \
+          docker run -d -p 4443:4443 fsouza/fake-gcs-server:1.56.1 -scheme http -port 4443 \
             -public-host 127.0.0.1:4443
       - name: Install
         run: |
@@ -118,7 +118,7 @@ jobs:
       matrix:
         include:
           - from: 'v4.6.10'
-            to: 'v4.7.3'
+            to: 'v4.7.6'
             postgres: '17'
     services:
       postgres:
